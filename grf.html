@@ -1,23 +1,32 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gaussian Random Fields</title>
+
+    <title>Gaussian Random Fields and SAXS</title>
+
     <link rel="stylesheet" href="style.css">
 
+    <!-- MathJax configuration -->
     <script>
         MathJax = {
             tex: {
                 inlineMath: [
                     ['$', '$'],
                     ['\\(', '\\)']
+                ],
+                displayMath: [
+                    ['\\[', '\\]'],
+                    ['$$', '$$']
                 ]
             }
         };
     </script>
 
+    <!-- MathJax for rendering LaTeX equations -->
     <script defer
         src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
     </script>
@@ -26,8 +35,13 @@
 <body>
 
 <nav>
-    <a href="index.html">← Back to main page</a>
+    <a href="index.html">&larr; Back to main page</a>
 </nav>
+
+
+<!-- ====================================================== -->
+<!-- Gaussian processes and Gaussian random fields           -->
+<!-- ====================================================== -->
 
 <h1>Gaussian processes and Gaussian random fields</h1>
 
@@ -40,8 +54,8 @@ A Gaussian process is a collection of random variables
 \]
 
 <p>
-indexed by an index set $T$, such that, for any finite
-collection of indices $t_1,\ldots,t_n\in T$, the random vector
+indexed by an index set $T$, such that, for any finite collection
+of indices $t_1,\ldots,t_n\in T$, the random vector
 </p>
 
 \[
@@ -52,7 +66,449 @@ collection of indices $t_1,\ldots,t_n\in T$, the random vector
 has a multivariate Gaussian distribution.
 </p>
 
-<!-- Insert the remaining mathematical text here -->
+<p>
+The probability law of a Gaussian process is completely
+characterized by its mean function
+</p>
+
+\[
+m(t)=\mathbb{E}[X(t)]
+\]
+
+<p>
+and covariance function
+</p>
+
+\[
+C(s,t)=\operatorname{Cov}(X(s),X(t)).
+\]
+
+<p>
+The covariance function governs the statistical dependence between
+the random variables and determines important properties of the
+process, such as its correlation structure and regularity, and,
+together with the mean function, its stationarity.
+</p>
+
+<p>
+When the index set is a spatial domain
+$D\subseteq\mathbb{R}^d$, the process is commonly referred to as
+a Gaussian random field (GRF),
+</p>
+
+\[
+\{X(\mathbf{x}):\mathbf{x}\in D\subseteq\mathbb{R}^d\},
+\]
+
+<p>
+with mean and covariance functions given by
+</p>
+
+\[
+m(\mathbf{x})=\mathbb{E}[X(\mathbf{x})]
+\]
+
+<p>
+and
+</p>
+
+\[
+C(\mathbf{x},\mathbf{y})
+=\operatorname{Cov}(X(\mathbf{x}),X(\mathbf{y})).
+\]
+
+<p>
+The terms <em>Gaussian process</em> and
+<em>Gaussian random field</em>
+are thus mathematically largely interchangeable, although the former
+is more commonly used for temporal processes and function-valued
+models, and the latter for multidimensional spatial processes.
+In general, there is no requirement that a Gaussian process or
+Gaussian random field be stationary, isotropic, continuous or
+differentiable.
+</p>
+
+<p>
+A classical example of a Gaussian process is standard Brownian
+motion, defined on $T=[0,\infty)$, with zero mean and covariance
+function
+</p>
+
+\[
+C(s,t)=\min(s,t).
+\]
+
+<p>
+Brownian motion has stationary and independent increments, but
+is itself nonstationary, since its variance increases linearly
+with time. Its realizations are almost surely continuous but
+nowhere differentiable. In contrast, Gaussian random fields
+used in spatial material structure modelling are often assumed
+to be stationary, with covariance functions of the form
+</p>
+
+\[
+C(\mathbf{x},\mathbf{y})=C_0(\mathbf{x}-\mathbf{y}),
+\]
+
+<p>
+and, when isotropy is assumed,
+</p>
+
+\[
+C(\mathbf{x},\mathbf{y})
+=c(\|\mathbf{x}-\mathbf{y}\|).
+\]
+
+<p>
+The covariance function can then be chosen to introduce
+characteristic spatial length scales, directional dependencies
+(in the anisotropic case) and different degrees of smoothness
+in the realizations.
+</p>
+
+
+<!-- ====================================================== -->
+<!-- Applications                                            -->
+<!-- ====================================================== -->
+
+<h2>Applications of Gaussian processes and Gaussian random fields</h2>
+
+<p>
+Gaussian processes and Gaussian random fields are widely used
+in mathematical modelling across scientific and engineering
+disciplines. Their applications include:
+</p>
+
+<ul>
+
+    <li>
+        <strong>Finance and stochastic calculus:</strong>
+        Brownian motion is used as a fundamental driving process
+        in stochastic differential equations describing the evolution
+        of financial asset prices, interest rates and other quantities.
+    </li>
+
+    <li>
+        <strong>Stochastic partial differential equations (SPDEs):</strong>
+        Gaussian processes and fields are used to represent stochastic
+        forcing, uncertain initial and boundary conditions, and
+        spatially varying material or transport parameters. Solutions
+        to suitable linear SPDEs driven by Gaussian noise can
+        themselves be Gaussian random fields.
+    </li>
+
+    <li>
+        <strong>Spatial statistics and geostatistics:</strong>
+        GRFs are used to model spatially correlated quantities such
+        as geological properties, groundwater permeability, mineral
+        concentrations and environmental variables, and to perform
+        spatial prediction through methods such as kriging.
+    </li>
+
+    <li>
+        <strong>Machine learning and Bayesian statistics:</strong>
+        Gaussian processes are used as probability distributions
+        over functions, enabling nonparametric regression,
+        probabilistic prediction, uncertainty quantification and
+        Bayesian optimization.
+    </li>
+
+    <li>
+        <strong>Physics and cosmology:</strong>
+        GRFs are used to describe spatial fluctuations in physical
+        quantities, such as density fluctuations, cosmological
+        perturbations and random potential fields.
+    </li>
+
+    <li>
+        <strong>Materials science and stochastic geometry:</strong>
+        GRFs are used to generate stochastic representations of
+        heterogeneous materials, including porous media, composite
+        materials and multiphase microstructures. By thresholding
+        or otherwise transforming Gaussian random fields, material
+        structures with prescribed or tunable statistical properties
+        can be generated.
+    </li>
+
+</ul>
+
+
+<!-- ====================================================== -->
+<!-- Gaussian random fields in SAXS modelling                -->
+<!-- ====================================================== -->
+
+<h1>Gaussian random fields in stochastic material structure modelling for SAXS</h1>
+
+<p>
+In the context of stochastic material structure modelling for
+small-angle X-ray scattering (SAXS), Gaussian random fields
+provide a flexible mathematical framework for generating
+spatially correlated structures. Their covariance functions,
+or equivalently their spectral representations in the stationary
+case, provide a means of controlling the spatial organization
+of the material, including characteristic length scales and
+anisotropy.
+</p>
+
+<p>
+A particularly important advantage of Gaussian random fields
+in this context is that they allow direct control over the
+statistical properties of the electron density field of the
+generated material structure. Rather than describing a material
+exclusively in terms of geometrical objects, such as particles,
+pores or fibres, the material can be represented directly in
+terms of a spatially varying electron density field,
+</p>
+
+\[
+\rho(\mathbf{x})=m(\mathbf{x})+X(\mathbf{x}),
+\]
+
+<p>
+where $X(\mathbf{x})$ is a zero-mean Gaussian random field.
+</p>
+
+<p>
+Since a Gaussian random field is completely characterized by
+its mean and covariance functions, specifying these functions
+provides complete control over the probability law of the
+generated electron density field. This includes its local
+electron density distributions, the magnitude of electron
+density fluctuations, spatial correlations, characteristic
+length scales, anisotropy and statistical dependencies across
+multiple spatial scales.
+</p>
+
+
+<!-- ====================================================== -->
+<!-- Spectral density and SAXS                               -->
+<!-- ====================================================== -->
+
+<h2>Spectral density and its relationship to SAXS</h2>
+
+<p>
+Consider a statistically homogeneous, zero-mean electron density
+field $\rho(\mathbf{x})$, representing the electron density contrast
+relative to a reference density. The spectral density
+$S_\rho(\mathbf{q})$ is defined as the expected squared magnitude
+of the Fourier transform of the field per unit volume in the
+large-volume limit,
+</p>
+
+\[
+S_\rho(\mathbf{q})
+=
+\lim_{|D|\to\infty}
+\frac{1}{|D|}
+\mathbb{E}\left[
+\left|
+\int_D
+\rho(\mathbf{x})
+\exp(-i\mathbf{q}\cdot\mathbf{x})
+\,d\mathbf{x}
+\right|^2
+\right].
+\]
+
+<p>
+Since the scattering intensity from a material domain $D$ is
+given by
+</p>
+
+\[
+I_D(\mathbf{q})
+=
+\left|
+\int_D
+\rho(\mathbf{x})
+\exp(-i\mathbf{q}\cdot\mathbf{x})
+\,d\mathbf{x}
+\right|^2,
+\]
+
+<p>
+it follows directly that the spectral density is equal to
+the ensemble-averaged scattering intensity per unit volume
+in the large-volume limit,
+</p>
+
+\[
+\lim_{|D|\to\infty}
+\frac{\mathbb{E}[I_D(\mathbf{q})]}{|D|}
+=S_\rho(\mathbf{q}).
+\]
+
+<p>
+This relationship holds independently of whether the electron
+density field is Gaussian. The particular advantage of Gaussian
+random fields is that the spectral density, together with the
+mean, completely characterizes the probability law of the
+electron density field. Stationary Gaussian processes and
+random fields are often specified directly in terms of their
+spectral density. In the context of SAXS, this means that the
+stochastic electron density model can, in fact, be defined
+directly in terms of its scattering intensity. Thus, a zero-mean
+stationary Gaussian random field is completely specified by
+prescribing its full SAXS signal in reciprocal space.
+</p>
+
+
+<!-- ====================================================== -->
+<!-- Construction of electron density models                 -->
+<!-- ====================================================== -->
+
+<h2>Construction of electron density models from SAXS data</h2>
+
+<p>
+For a statistically homogeneous and isotropic electron density
+field, the spectral density depends only on the magnitude of
+the scattering vector,
+</p>
+
+\[
+S_\rho(\mathbf{q})=s_\rho(q),
+\qquad q=\|\mathbf{q}\|.
+\]
+
+<p>
+The radial spectral density thus corresponds directly to the
+isotropic SAXS curve, up to intensity normalization.
+</p>
+
+<p>
+Given a target SAXS curve $I_{\mathrm{target}}(q)$, the
+three-dimensional spectral density of a Gaussian random field
+can be specified as
+</p>
+
+\[
+S_\rho(q_x,q_y,q_z)
+=
+aI_{\mathrm{target}}\left(
+\sqrt{q_x^2+q_y^2+q_z^2}
+\right),
+\]
+
+<p>
+where $a$ is a scaling factor accounting for the intensity
+normalization. Realizations of the electron density field
+can then be generated by Fourier transforming Gaussian white
+noise, multiplying the resulting Fourier coefficients by
+the square root of the prescribed spectral density, and
+applying an inverse Fourier transformation,
+</p>
+
+\[
+\rho(\mathbf{x})
+=
+\mathcal{F}^{-1}
+\left[
+\sqrt{S_\rho(\mathbf{q})}
+\,\mathcal{F}[W](\mathbf{q})
+\right](\mathbf{x}),
+\]
+
+<p>
+where $W(\mathbf{x})$ denotes Gaussian white noise with unit
+spectral density.
+</p>
+
+<p>
+The resulting electron density fields will differ between
+individual realizations but share the same statistical
+properties and ensemble-averaged scattering intensity in the
+large-volume limit. Scattering features such as peak positions,
+peak widths and contributions from different length scales can
+thereby be incorporated directly into the stochastic material
+structure model.
+</p>
+
+<p>
+The approach can readily be extended to anisotropic electron
+density fields by allowing the spectral density to depend on
+both the magnitude and direction of the scattering vector.
+</p>
+
+
+<!-- ====================================================== -->
+<!-- Spectral density and covariance function                -->
+<!-- ====================================================== -->
+
+<h2>Relationship between the spectral density and the covariance function</h2>
+
+<p>
+The spectral density and the covariance function provide
+equivalent descriptions of the second-order statistical
+properties of a stationary random field. For the zero-mean
+electron density field, the covariance function is given by
+</p>
+
+\[
+C_\rho(\mathbf{h})
+=
+\mathbb{E}\left[
+\rho(\mathbf{x})
+\rho(\mathbf{x}+\mathbf{h})
+\right].
+\]
+
+<p>
+According to the Wiener&ndash;Khinchin theorem, the spectral density
+and the covariance function are related through a Fourier
+transform pair,
+</p>
+
+\[
+S_\rho(\mathbf{q})
+=
+\int_{\mathbb{R}^3}
+C_\rho(\mathbf{h})
+\exp(-i\mathbf{q}\cdot\mathbf{h})
+\,d\mathbf{h},
+\]
+
+<p>
+and
+</p>
+
+\[
+C_\rho(\mathbf{h})
+=
+\frac{1}{(2\pi)^3}
+\int_{\mathbb{R}^3}
+S_\rho(\mathbf{q})
+\exp(i\mathbf{q}\cdot\mathbf{h})
+\,d\mathbf{q}.
+\]
+
+<p>
+A stationary Gaussian random field can therefore equivalently
+be specified in real space through its covariance function or
+in reciprocal space through its spectral density. In SAXS-based
+material structure modelling, it is particularly convenient
+to prescribe the spectral density directly, since this is the
+quantity that is experimentally probed.
+</p>
+
+<p>
+The particular strength of the Gaussian random field approach
+is therefore that the complete statistical description of a
+zero-mean Gaussian electron density model can be formulated
+directly in terms of its scattering properties.
+</p>
+
+
+<!-- ====================================================== -->
+<!-- Navigation                                              -->
+<!-- ====================================================== -->
+
+<footer>
+    <hr>
+    <p>
+        <a href="index.html">&larr; Back to main page</a>
+    </p>
+</footer>
 
 </body>
 </html>
